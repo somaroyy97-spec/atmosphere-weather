@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#preview">Preview</a> · <a href="#run-locally">Run locally</a> · <a href="#how-it-works">How it works</a>
+  <a href="https://atmosphere-weather-rho.vercel.app"><strong>Open live app</strong></a> · <a href="#preview">Preview</a> · <a href="#run-locally">Run locally</a> · <a href="#how-it-works">How it works</a>
 </p>
 
 ## Preview
