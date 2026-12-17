@@ -1,0 +1,48 @@
+{
+  "name": "Atmosphere Weather",
+  "short_name": "Atmosphere",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "description": "Hourly weather, seven-day forecasts and rain radar for your cities.",
+  "theme_color": "#a5d6f9",
+  "background_color": "#cce8fc",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Radar",
+      "url": "/#radar"
+    },
+    {
+      "name": "Forecast",
+      "url": "/#forecast"
+    },
+    {
+      "name": "Cities",
+      "url": "/#cities"
+    }
+  ],
+  "categories": [
+    "weather",
+    "utilities"
+  ],
+  "lang": "en"
+}

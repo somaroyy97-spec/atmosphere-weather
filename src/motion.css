@@ -1,0 +1,858 @@
+/* The landscape stays still. Motion is confined to the weather card, away from the forecast. */
+.scenery::before {
+  transition: background-color 900ms ease;
+}
+:root:not([data-theme='Dark']) .scenery[data-scene='night']::before {
+  background-color: #6a66b552;
+}
+:root:not([data-theme='Dark']) .scenery:is([data-scene='rain'], [data-scene='thunder'])::before {
+  background-color: #708eaa70;
+}
+.scenery:is([data-scene='mist'], [data-scene='snow'])::before {
+  background-color: #e1f6ff48;
+}
+.air-layer,
+.air-motion,
+.flecks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.air-layer {
+  contain: strict;
+  --beams-x: 72%;
+  --beams-y: 43%;
+}
+.hero .air-layer {
+  mask-image: linear-gradient(to right, #0000 15%, #000 57%);
+}
+.air-layer.fx-night {
+  background: linear-gradient(125deg, transparent 25%, #4e61a9ab 68%, #143f79cc);
+}
+.air-layer.fx-rain {
+  background: linear-gradient(120deg, #86c1ed66, #3868a88f);
+}
+.air-layer.fx-thunder {
+  background: linear-gradient(100deg, #709cd83d, #303e76ba);
+}
+.air-layer.fx-snow {
+  background: linear-gradient(155deg, #d3ebff44, #71ace2a8);
+}
+.air-layer.fx-mist,
+.air-layer.fx-cloud {
+  background: linear-gradient(155deg, #d3ebff22, #71a7d977);
+}
+.air-layer.fx-sun,
+.air-layer.fx-breeze {
+  background: radial-gradient(ellipse 36% 75% at var(--beams-x) var(--beams-y), #fff5ab83, transparent 78%);
+}
+.sunbeams,
+.light-ring {
+  position: absolute;
+  left: var(--beams-x);
+  top: var(--beams-y);
+  width: 87%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 8deg, #fffee932 0deg, #fffee902 9deg, #fffee900 26deg);
+  mask-image: radial-gradient(circle, #000 0%, #000b 35%, transparent 70%);
+  animation: revolve 84s linear infinite;
+}
+.light-ring {
+  width: 54%;
+  background: radial-gradient(circle, #fff9d5a6 15%, #fff1b27d 35%, #ffeca100 71%);
+  animation: golden 5s ease-in-out infinite alternate;
+}
+@keyframes revolve {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes golden {
+  from {
+    opacity: 0.58;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+.wisp {
+  position: absolute;
+  left: 5%;
+  width: 67%;
+  height: 45%;
+  top: 10%;
+  transform: translate3d(-35%, 0, 0);
+  background:
+    radial-gradient(closest-side at 45% 58%, #fff9, transparent),
+    radial-gradient(ellipse 29% 24% at 70% 66%, #f1faff8c, transparent);
+  animation: drifting var(--pace) linear infinite;
+  animation-delay: -5s;
+}
+.wisp-low {
+  height: 42%;
+  width: 85%;
+  top: 55%;
+  animation-delay: -13s;
+  animation-duration: calc(var(--pace) * 1.45);
+}
+.fx-mist .wisp {
+  height: 17%;
+  width: 130%;
+  box-shadow:
+    0 34px 28px #ffffff87,
+    0 91px 45px #ffffff7a;
+}
+@keyframes drifting {
+  0% {
+    opacity: 0;
+    transform: translate3d(-55%, 4%, 0);
+  }
+  25%,
+  70% {
+    opacity: 0.91;
+  }
+  100% {
+    transform: translate3d(134%, -6%, 0);
+    opacity: 0;
+  }
+}
+.stormlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 78% 40%, #fcf4ffcf, #cad8ff60 38%, transparent 64%);
+  animation: sheet-light 8s ease infinite;
+}
+@keyframes sheet-light {
+  0%,
+  53%,
+  71%,
+  100% {
+    opacity: 0.05;
+  }
+  60% {
+    opacity: 0.85;
+  }
+}
+.flecks {
+  inset: -6% -10%;
+  transform: skewX(var(--lean));
+  mask-image: linear-gradient(transparent, black 14%, black 85%, transparent);
+}
+.flecks i {
+  position: absolute;
+  display: block;
+  border-radius: 20px;
+  opacity: var(--alpha);
+  background: linear-gradient(#ffffff0d, #ffffffed);
+  animation: rainfall 1s linear infinite;
+  top: -40px;
+}
+@keyframes rainfall {
+  to {
+    transform: translate3d(0, 500px, 0);
+  }
+}
+.fx-snow .flecks i {
+  background: #fff;
+  box-shadow: 0 0 5px #fff8;
+  animation-name: snowfall;
+}
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  32% {
+    transform: translate3d(15px, 155px, 0);
+  }
+  73% {
+    transform: translate3d(-10px, 355px, 0);
+  }
+  100% {
+    transform: translate3d(4px, 490px, 0);
+  }
+}
+.fx-night .flecks {
+  transform: none;
+}
+.fx-night .flecks i {
+  background: white;
+  box-shadow: 0 0 7px white;
+  animation-name: twinkle;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+.fx-night .flecks i:nth-child(4n + 1) {
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+@keyframes twinkle {
+  0% {
+    opacity: 0.26;
+    transform: scale(0.62);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+.stage {
+  height: 214px;
+  background: #94c9f4 url('/alpine.webp') center 37% / cover;
+  position: relative;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.stage .air-layer {
+  --beams-x: 50%;
+  --beams-y: 41%;
+}
+.stage[data-night='true'] {
+  background: #223966;
+}
+.stage img {
+  position: relative;
+  width: 144px;
+  margin-top: -29px;
+  filter: drop-shadow(0 9px 13px #24498742);
+  animation: float 6s ease-in-out infinite;
+}
+.stage b {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  border-radius: 24px;
+  background: var(--solid);
+  padding: 6px 16px;
+  font-weight: 600;
+}
+.effect-choices {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin: 16px -4px;
+}
+.effect-choices button {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  min-height: 40px;
+}
+.effect-choices img {
+  width: 77%;
+}
+.effect-choices .chosen {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    var(--depth);
+}
+.modal-reading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 15px 8px;
+  border-radius: 22px;
+  margin: 0 0 13px;
+  background: var(--film);
+}
+.modal-reading .air-layer {
+  z-index: -1;
+  --beams-x: 33%;
+  mask-image: linear-gradient(90deg, black 0, black 24%, transparent 73%);
+}
+.art,
+.hero-info,
+.stage img {
+  animation: weather-in 0.56s cubic-bezier(0.2, 0.75, 0.32, 1) backwards;
+}
+@keyframes weather-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0.32;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.track span {
+  transform-origin: left;
+  animation: fill-track 0.68s cubic-bezier(0.2, 0.74, 0.3, 1) backwards;
+}
+.day:nth-child(2) .track span {
+  animation-delay: 40ms;
+}
+.day:nth-child(3) .track span {
+  animation-delay: 80ms;
+}
+.day:nth-child(4) .track span {
+  animation-delay: 120ms;
+}
+.day:nth-child(5) .track span {
+  animation-delay: 160ms;
+}
+.day:nth-child(6) .track span {
+  animation-delay: 200ms;
+}
+.day:nth-child(7) .track span {
+  animation-delay: 240ms;
+}
+@keyframes fill-track {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.wave-gauge div {
+  transform-origin: bottom;
+  animation: water-rise 0.8s ease-out backwards;
+}
+@keyframes water-rise {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.spectrum i {
+  transition: left 0.65s ease;
+}
+.trend polyline {
+  stroke-dasharray: 1;
+  animation: line-in 0.68s ease-out backwards;
+}
+@keyframes line-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.trend polygon,
+.trend g {
+  animation: enter 0.34s 0.2s ease backwards;
+}
+.day img,
+.hour img,
+.brand img {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1.5);
+}
+@media (hover: hover) {
+  .day:hover img,
+  .hour:hover img,
+  .brand:hover img {
+    transform: scale(1.105) translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .air-motion {
+    display: none;
+  }
+  .hero .art img {
+    animation: none;
+  }
+}
+[data-motion='false'] .air-motion {
+  display: none;
+}
+@media (max-width: 640px) {
+  .hero .air-layer {
+    --beams-x: 74%;
+    --beams-y: 48%;
+  }
+  .flecks i:nth-child(3n) {
+    display: none;
+  }
+}
+
+/* Interfaces shared by installed windows and browser tabs */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block: 12px 102px;
+}
+button,
+summary {
+  touch-action: manipulation;
+}
+img {
+  -webkit-user-drag: none;
+}
+header,
+.page-title,
+.forecast-stats,
+.choice,
+.row,
+.tile,
+button {
+  min-width: 0;
+}
+.place,
+.page-title .pill {
+  max-width: 100%;
+}
+.page-title .pill {
+  overflow-wrap: anywhere;
+  max-width: 57%;
+}
+.tile.air:not(.metric-detail) {
+  padding-bottom: 32px;
+}
+.tile.uv:not(.metric-detail) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 12px;
+  padding-bottom: 32px;
+}
+.tile.uv:not(.metric-detail) .tile-name {
+  grid-column: 1/-1;
+}
+.tile.uv:not(.metric-detail) .sub,
+.tile.uv:not(.metric-detail) .metric {
+  margin: 0;
+}
+.tile.uv:not(.metric-detail) .sub {
+  line-height: 1.2;
+}
+.modal-inner .metric-detail {
+  height: auto;
+}
+@media (min-width: 901px) and (max-height: 815px) {
+  .shell {
+    padding-top: 20px;
+  }
+  header {
+    margin-bottom: 20px;
+  }
+  .dashboard {
+    row-gap: 16px;
+  }
+  .hero {
+    min-height: 272px;
+    padding-block: 20px;
+  }
+  .reading {
+    font-size: clamp(4.5rem, 6.4vw, 6.4rem);
+    margin-block: 15px 5px;
+  }
+  .hourly,
+  .week {
+    padding-top: 16px;
+  }
+  .hourly {
+    padding-bottom: 16px;
+  }
+  .hour {
+    padding: 8px 0;
+    gap: 5px;
+  }
+  .art img {
+    height: 80%;
+    top: 10%;
+  }
+  .highlights-title {
+    margin: 18px 0 13px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 901px) {
+  .brand {
+    font-size: 1.22rem;
+  }
+  nav button {
+    padding: 0 10px;
+  }
+  .hero .art {
+    left: 54%;
+    right: 3%;
+  }
+  .hero h1 {
+    font-size: 1.24rem;
+  }
+  .day {
+    font-size: 0.96rem;
+  }
+  .forecast-stats div {
+    padding: 10px 8px;
+  }
+  .forecast-stats b {
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 900px) {
+  .shell {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .scenery {
+    background-size: cover;
+  }
+  .glass {
+    backdrop-filter: blur(15px) saturate(115%);
+    -webkit-backdrop-filter: blur(15px) saturate(115%);
+  }
+  .tile:not(.metric-detail) {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  nav.frost {
+    max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 18px);
+  }
+  .pager button:after,
+  .week .round:after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
+  .toast {
+    width: max-content;
+    white-space: normal;
+    max-width: 94vw;
+  }
+  .table-row,
+  .day {
+    min-height: 48px;
+  }
+}
+@media (max-width: 500px) {
+  .hero h1 {
+    max-width: calc(100% - 34px);
+  }
+  .hero .date {
+    max-width: 76%;
+    line-height: 1.5;
+    font-size: clamp(0.8rem, 3.52vw, 0.9rem);
+  }
+  .hero h2 {
+    max-width: 60%;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.12rem, 5.45vw, 1.36rem);
+  }
+  .hero .art {
+    top: 6%;
+  }
+  .reading {
+    font-size: clamp(3.75rem, 17.5vw, 4.8rem);
+  }
+  .reading.long {
+    font-size: clamp(3rem, 15vw, 4.1rem);
+  }
+  .hero .place {
+    gap: 5px;
+  }
+  .tile.uv:not(.metric-detail) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 20px 44px auto;
+    align-content: start;
+    row-gap: 0;
+  }
+  .tile.uv:not(.metric-detail) .metric {
+    align-self: end;
+  }
+  .tile.uv:not(.metric-detail) .sub {
+    margin-top: 5px;
+    align-self: start;
+  }
+  .tile.air:not(.metric-detail) {
+    padding-bottom: 36px;
+  }
+  .hero .feel {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .trend {
+    width: 100%;
+    margin-top: 24px;
+  }
+  .table-row > span {
+    min-width: 0;
+  }
+  .dashboard .week,
+  .day-table {
+    overflow: hidden;
+  }
+  .table-row > span:last-child {
+    font-size: 0.84rem;
+  }
+  .clock,
+  .day span {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (max-width: 373px) {
+  .place svg:first-child {
+    display: none;
+  }
+  .hero .date {
+    max-width: 88%;
+  }
+  .hero .feel {
+    font-size: 0.84rem;
+  }
+  .day {
+    gap: 4px;
+    grid-template-columns: 82px 29px 34px minmax(32px, 1fr) 34px;
+  }
+  .forecast-stats b {
+    font-size: 0.95rem;
+  }
+  .tile.wind:not(.metric-detail) .metric {
+    font-size: 1.43rem;
+  }
+  .tile.wind:not(.metric-detail) .metric small {
+    font-size: 0.73rem;
+  }
+  .table-row {
+    font-size: 0.79rem;
+    gap: 3px;
+  }
+  .table-row > span:last-child {
+    font-size: 0.78rem;
+  }
+  .effect-choices {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .effect-choices img {
+    width: 67%;
+  }
+  .preferences .choice {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 345px) {
+  :root {
+    --pad: 13px;
+  }
+  .shell {
+    width: calc(100% - 20px);
+  }
+  .hourly .row.between {
+    gap: 4px;
+  }
+  .hourly h2,
+  .week h2 {
+    font-size: 1.035rem;
+  }
+  .hero .feel {
+    font-size: 0.8rem;
+  }
+  .highlights-title .pill {
+    font-size: 0.8rem;
+  }
+  .highlights-title .pill svg {
+    display: none;
+  }
+  .tile-name {
+    gap: 5px;
+  }
+  .tile:not(.metric-detail) .sub {
+    overflow-wrap: anywhere;
+  }
+  .day {
+    font-size: 0.87rem;
+  }
+  .modal-inner .choice {
+    flex-wrap: wrap;
+  }
+  nav button {
+    padding-inline: 4px;
+  }
+}
+@media (max-height: 510px) and (max-width: 900px) and (orientation: landscape) {
+  .shell {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: 66px;
+  }
+  nav.frost {
+    padding: 4px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  nav button {
+    height: 40px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  nav button svg {
+    width: 17px;
+  }
+  header {
+    margin-bottom: 13px;
+  }
+  .hero {
+    min-height: 233px;
+    padding-block: 15px;
+  }
+  .reading {
+    font-size: 4.25rem;
+    margin-top: 14px;
+  }
+  .date {
+    margin-top: 3px;
+  }
+  .search-results {
+    max-height: none;
+  }
+  .map {
+    height: 66vh;
+  }
+}
+@media (min-width: 1750px) {
+  .shell {
+    max-width: 1450px;
+  }
+  .hero {
+    padding: 40px;
+  }
+  .hour {
+    gap: 11px;
+  }
+  .weeklist {
+    gap: 3px;
+  }
+}
+@media (forced-colors: active) {
+  .scenery,
+  .air-layer {
+    display: none;
+  }
+  .primary,
+  .chosen,
+  .now,
+  .active,
+  .on,
+  .checked {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .glass,
+  .frost {
+    border: 1px solid CanvasText;
+  }
+}
+/* On very short landscapes the controls move into the header to leave the reading exposed. */
+@media (max-height: 510px) and (max-width: 900px) and (orientation: landscape) {
+  .shell {
+    width: 96%;
+    padding-bottom: 8px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  nav.frost {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 420px;
+    padding: 4px;
+    gap: 1px;
+  }
+  nav button {
+    font-size: 0.8rem;
+    padding: 0 5px;
+  }
+  .actions .units {
+    display: none;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions .round {
+    width: 38px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .brand img {
+    width: 36px;
+  }
+  .hero {
+    padding-block: 15px;
+    min-height: 216px;
+  }
+  .art img {
+    height: 78%;
+    top: 11%;
+  }
+  .reading {
+    font-size: 3.7rem;
+  }
+  .date {
+    font-size: 0.9rem;
+  }
+  .hero h2 {
+    font-size: 1.3rem;
+  }
+}
+@media (max-height: 510px) and (max-width: 590px) and (orientation: landscape) {
+  header nav svg {
+    display: none;
+  }
+  .actions .round {
+    width: 35px;
+  }
+}
+@media (min-width: 501px) {
+  .chart-controls button {
+    flex: auto;
+    min-width: max-content;
+  }
+}
+@media (max-width: 500px) {
+  .trend text {
+    font-size: 24px;
+  }
+  .chart-controls button {
+    min-width: max-content;
+    flex: auto;
+  }
+  .trend g:nth-of-type(even) {
+    display: none;
+  }
+  .effect-choices button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 360px) {
+  .chart-controls button {
+    font-size: 0.82rem;
+    padding: 9px 5px;
+  }
+  .trend text {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trend polyline {
+    stroke-dasharray: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .frost,
+  nav.frost {
+    background: var(--solid) !important;
+    backdrop-filter: none !important;
+  }
+  .hero:before {
+    display: none;
+  }
+}
